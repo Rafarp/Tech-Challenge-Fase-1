@@ -26,6 +26,7 @@ O projeto foi dividido em duas grandes etapas:
    - Fez-se o tratamento de dados categóricos com *One-Hot Encoding* e a padronização de escalas com *StandardScaler*.
    - O algoritmo escolhido foi o **Random Forest Classifier** com pesos balanceados (`class_weight='balanced'`), devido à sua robustez com relações não lineares e pela explicabilidade (*Feature Importance*).
    - O modelo foi validado com foco na métrica de **Recall** para a classe "Detrator", visando minimizar os falsos negativos (não deixar clientes insatisfeitos passarem despercebidos).
+   - - **Prevenção de Vazamento de Dados (*Data Leakage*):** As colunas `csat_internal_score` (coletada simultaneamente à pesquisa) e `repeat_purchase_30d` (informação futura indisponível no momento do alerta operacional) foram removidas das variáveis de entrada, garantindo que o modelo utilize apenas dados reais disponíveis antes do disparo da pesquisa de NPS.
 
 ## Como reproduzir os resultados
 Siga os passos abaixo para rodar o projeto em sua máquina local ou no Google Colab:
